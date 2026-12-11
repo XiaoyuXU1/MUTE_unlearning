@@ -1,0 +1,39 @@
+{
+  "base_model": "Qwen/Qwen3-8B-Base",
+  "auxiliary_model": "Qwen/Qwen2.5-7B-Instruct",
+  "output_dir": "outputs/mia_retrain",
+  "methods": [
+    "gradient_ascent_descent",
+    "gradient_ascent_kl",
+    "gradient_ascent",
+    "npo_kl",
+    "npo",
+    "random_label",
+    "altpo",
+    "simnpo",
+    "undial",
+    "rmu",
+    "pdu"
+  ],
+  "runtime": {
+    "dtype": "bf16",
+    "device_map": "auto"
+  },
+  "min_k": {
+    "split_policy": "same_source_retrain",
+    "k_values": [10, 20, 30],
+    "max_length": 512
+  },
+  "datasets": {
+    "longmemeval": {
+      "forget_file": "artifacts/min_k_retrain/longmemeval/forget_train.jsonl",
+      "retain_file": "artifacts/min_k_retrain/longmemeval/retain_train.jsonl",
+      "sft_adapter": "artifacts/min_k_retrain/checkpoints/sft/final",
+      "unlearning_root": "artifacts/min_k_retrain/checkpoints/unlearn_methods",
+      "ours_adapters": {
+        "qa": "artifacts/min_k_retrain/ours_qa/checkpoints/final",
+        "original": "artifacts/min_k_retrain/ours_qa/checkpoints/final"
+      }
+    }
+  }
+}

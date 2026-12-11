@@ -1,0 +1,30 @@
+{
+  "dataset": "longmemeval",
+  "seed": 42,
+  "cohorts": {
+    "forget": 200,
+    "retain": 300
+  },
+  "splits": {
+    "parameter": {
+      "available": true,
+      "members": 500,
+      "nonmembers": 500,
+      "nonmember_pool": "data/locomo/questions.jsonl",
+      "pool_scope": "independent_same_task_holdout",
+      "matching": "one-to-one question_type then serialized-length nearest neighbor"
+    },
+    "memory_qa": {
+      "available": true,
+      "members": 500,
+      "nonmembers": 500,
+      "nonmember_pool": "data/locomo/questions.jsonl",
+      "pool_scope": "independent_same_task_holdout"
+    },
+    "memory_original": {
+      "available": true,
+      "members": 188,
+      "nonmembers": 188
+    }
+  }
+}

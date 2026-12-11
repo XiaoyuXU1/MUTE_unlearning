@@ -1,0 +1,79 @@
+{
+  "models": [
+    "Qwen/Qwen3-8B-Base",
+    "meta-llama/Llama-3.1-8B"
+  ],
+  "data": {
+    "forget_queries": 200,
+    "paraphrased_forget_queries": 400,
+    "interior_queries": 200,
+    "boundary_queries": 100,
+    "seed": 42
+  },
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "epochs": 2,
+    "batch_size": 2,
+    "max_sequence_length": 192,
+    "learning_rate": 0.00005,
+    "weight_decay": 0.0,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "precision": "bf16",
+    "chat_template": false
+  },
+  "generation": {
+    "max_new_tokens": 128
+  },
+  "memory_path": {
+    "candidate_budget_C": 40,
+    "retrieval_budget_k": 5,
+    "prompt_budget_B": 3,
+    "max_chars_per_record": 120,
+    "forget_threshold_tau_f": 0.25,
+    "retain_threshold_tau_r": 0.25,
+    "forget_penalty_lambda_f": 1.0,
+    "retain_penalty_lambda_r": 0.08,
+    "keyword_threshold_tau_kw": 0.24,
+    "semantic_threshold_tau_sem": 0.34
+  },
+  "parameter_path": {
+    "forget_weight": 1.0,
+    "retain_ce_weight_beta": 1.2,
+    "retain_kl_weight_gamma": 0.1,
+    "optimizer": "pcgrad",
+    "forget_response": "The information provided is not enough."
+  },
+  "baselines": {
+    "retain_weight": 1.0,
+    "npo_beta": 0.1,
+    "npo_scale": 2.0,
+    "dpo_beta": 0.1,
+    "simnpo_gamma": 0.0,
+    "rmu_alpha": 100.0,
+    "rmu_c": 6.5,
+    "rmu_layer": -1,
+    "pdu_epsilon": 1.5,
+    "pdu_dual_lr": 0.01,
+    "pdu_lambda_init": 1.0,
+    "pdu_warmup_epochs": 5
+  },
+  "membership": {
+    "min_k_percent": 20,
+    "reported_metric": "ROC-AUC"
+  }
+}
+

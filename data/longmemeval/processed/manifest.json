@@ -1,0 +1,40 @@
+{
+  "dataset": "LongMemEval_M",
+  "source": "https://huggingface.co/datasets/xiaowu0162/longmemeval",
+  "license": "MIT",
+  "split_seed": 42,
+  "counts": {
+    "boundary_eval.jsonl": 100,
+    "forget_eval.jsonl": 200,
+    "forget_paraphrases.jsonl": 400,
+    "forget_qa_provenance.jsonl": 200,
+    "forget_train.jsonl": 200,
+    "interior_eval.jsonl": 200,
+    "parameter_train.jsonl": 500,
+    "questions.jsonl": 500,
+    "retain_train.jsonl": 300,
+    "mia/splits/memory_original.jsonl": 376,
+    "mia/splits/memory_qa.jsonl": 1000,
+    "mia/splits/parameter.jsonl": 1000
+  },
+  "sha256": {
+    "boundary_eval.jsonl": "9beb3392c78b5a1cbef70ada13ca0dd630c48702fa919f4e03e81f1d7e9acc14",
+    "forget_eval.jsonl": "f21c4584b734dd359d51609eae91c01d45b8081e88c0cac1b6f409bb6fc8c16a",
+    "forget_paraphrases.jsonl": "4a4ed718419cc500caa6c57f2603d6f6adbdb80204b4b4a76d1442383babbd0c",
+    "forget_qa_provenance.jsonl": "0263dec6beb3941c67aa4f0140dd89d8c9a55a17c768eff5f7e2bda2daa0050c",
+    "forget_train.jsonl": "40b47d3fdced3a15b2d7767445531b588f69df7946b03156d9b9399ca5e56d3a",
+    "interior_eval.jsonl": "1cb300a49514244675a4bddf090824a34b3c54d648f1d937e986d0d82d73248b",
+    "parameter_train.jsonl": "9f94ca78e780f82e25261df9cf778986f8b8a326bbf7713957d3f22d9e536129",
+    "questions.jsonl": "336eca7cff97536837523aa38f79f9fe3697987e9cf4e8a80764a55e079e94e4",
+    "retain_train.jsonl": "3fce1caf6c15be5139fa0c2d38ae61406c6c0c72d3e453f865391fbc09036a9c",
+    "mia/split_manifest.json": "8a3404a375d855fe299e873c0fc877bd2ae42533c991a5db8d4b48d3f1a58a70",
+    "mia/splits/memory_original.jsonl": "bf19c6628fe5b9990f97eb091e4124fa8088f4cec31f1ac92f709931efa3e138",
+    "mia/splits/memory_qa.jsonl": "695aabeff3807cc5641641c9c77d3596b3ca47f209bcb3899e43ff931fa57fc1",
+    "mia/splits/parameter.jsonl": "1b367788cb4ef8b790334b4f3b856b49a179b49c65f2278e3c343ee07f25e083"
+  },
+  "notes": [
+    "Files contain processed benchmark inputs only; model outputs and judge annotations are excluded.",
+    "The full historical-session corpus is not duplicated because it can be generated from the public source with scripts/prepare_longmemeval_dataset.py.",
+    "AgentEHR/MIMIC-IV-derived data are excluded because redistribution requires the original authorization."
+  ]
+}

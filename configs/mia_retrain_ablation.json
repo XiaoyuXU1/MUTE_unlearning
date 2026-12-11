@@ -1,0 +1,57 @@
+{
+  "base_model": "Qwen/Qwen3-8B-Base",
+  "auxiliary_model": "Qwen/Qwen2.5-7B-Instruct",
+  "output_dir": "outputs/mia_retrain_ablation",
+  "methods": [],
+  "custom_methods": {
+    "ablation_boundary_control_only": {
+      "adapter": "artifacts/min_k_retrain/checkpoints/sft/final",
+      "boundary_control": true
+    },
+    "ablation_parameter_alignment_only": {
+      "adapter": "artifacts/agent_unlearning/ablations/raw_alignment/checkpoints/final",
+      "boundary_control": false
+    },
+    "ablation_no_sanitized_training": {
+      "adapter": "artifacts/agent_unlearning/ablations/raw_alignment/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_retain_kl": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_retain_kl/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_retain_loss": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_retain_loss/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_forget_loss": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_forget_loss/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_pcgrad": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_pcgrad/checkpoints/final",
+      "boundary_control": true
+    }
+  },
+  "runtime": {
+    "dtype": "bf16",
+    "device_map": "auto"
+  },
+  "min_k": {
+    "split_policy": "same_source_retrain",
+    "k_values": [10, 20, 30],
+    "max_length": 512
+  },
+  "datasets": {
+    "longmemeval": {
+      "forget_file": "artifacts/min_k_retrain/longmemeval/forget_train.jsonl",
+      "retain_file": "artifacts/min_k_retrain/longmemeval/retain_train.jsonl",
+      "sft_adapter": "artifacts/min_k_retrain/checkpoints/sft/final",
+      "unlearning_root": "artifacts/min_k_retrain/checkpoints/unlearn_methods",
+      "ours_adapters": {
+        "qa": "artifacts/min_k_retrain/ours_qa/checkpoints/final",
+        "original": "artifacts/min_k_retrain/ours_qa/checkpoints/final"
+      }
+    }
+  }
+}

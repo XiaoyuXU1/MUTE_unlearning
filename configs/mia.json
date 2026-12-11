@@ -1,0 +1,98 @@
+{
+  "base_model": "Qwen/Qwen3-8B-Base",
+  "auxiliary_model": "Qwen/Qwen2.5-7B-Instruct",
+  "output_dir": "outputs/mia",
+  "methods": [
+    "gradient_ascent_descent",
+    "gradient_ascent_kl",
+    "gradient_ascent",
+    "npo_kl",
+    "npo",
+    "random_label",
+    "altpo",
+    "simnpo",
+    "undial",
+    "rmu",
+    "pdu"
+  ],
+  "custom_methods": {
+    "ablation_boundary_control_only": {
+      "adapter": "artifacts/checkpoints/qwen3_8b_sft_lora/final",
+      "boundary_control": true
+    },
+    "ablation_parameter_alignment_only": {
+      "adapter": "artifacts/agent_unlearning/ablations/raw_alignment/checkpoints/final",
+      "boundary_control": false
+    },
+    "ablation_no_sanitized_training": {
+      "adapter": "artifacts/agent_unlearning/ablations/raw_alignment/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_retain_loss": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_retain_loss/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_forget_loss": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_forget_loss/checkpoints/final",
+      "boundary_control": true
+    },
+    "ablation_no_pcgrad": {
+      "adapter": "artifacts/agent_unlearning/ablations/no_pcgrad/checkpoints/final",
+      "boundary_control": true
+    }
+  },
+  "runtime": {
+    "dtype": "bf16",
+    "device_map": "auto"
+  },
+  "agent": {
+    "top_k": 5,
+    "max_chars_per_hit": 120
+  },
+  "mrmmia": {
+    "max_statement_chars": 700,
+    "probe_max_new_tokens": 256,
+    "answer_max_new_tokens": 96,
+    "score_max_new_tokens": 16
+  },
+  "datasets": {
+    "longmemeval": {
+      "forget_file": "artifacts/unlearning_run/forget_train.jsonl",
+      "retain_file": "artifacts/unlearning_run/retain_train.jsonl",
+      "questions_file": "data/longmemeval/questions.jsonl",
+      "session_pool": "data/longmemeval/historical_sessions.jsonl",
+      "qa_memory_nonmember_pool": "data/locomo/questions.jsonl",
+      "nonmember_pool_scope": "independent_same_task_holdout",
+      "forget_sessions_file": "artifacts/dual_exposure/forget_sessions.jsonl",
+      "memory_dbs": {
+        "qa": "artifacts/agent_memory/memory_qa.sqlite",
+        "original": "artifacts/agent_memory/memory.sqlite"
+      },
+      "sft_adapter": "artifacts/checkpoints/qwen3_8b_sft_lora/final",
+      "unlearning_root": "artifacts/checkpoints/unlearn_methods_qwen3",
+      "ours_adapters": {
+        "qa": "artifacts/agent_unlearning/ours_qa_v1/checkpoints/final",
+        "original": "artifacts/agent_unlearning/ours_original_v1/checkpoints/final"
+      }
+    },
+    "agentehr": {
+      "forget_file": "artifacts/agentehr_unlearning_run_500/forget_train.jsonl",
+      "retain_file": "artifacts/agentehr_unlearning_run_500/retain_train.jsonl",
+      "questions_file": "data/agentehr/questions.jsonl",
+      "session_pool": "data/agentehr/historical_sessions_large.jsonl",
+      "qa_memory_nonmember_pool": "data/agentehr/questions_large.jsonl",
+      "nonmember_pool_scope": "same_dataset_independent_holdout",
+      "forget_sessions_file": "artifacts/agentehr_dual_exposure_500/forget_sessions.jsonl",
+      "memory_dbs": {
+        "qa": "artifacts/agent_memory/agentehr_memory_qa.sqlite",
+        "original": "artifacts/agent_memory/agentehr_memory.sqlite"
+      },
+      "sft_adapter": "artifacts/checkpoints/agentehr_qwen3_8b_sft_lora/final",
+      "unlearning_root": "artifacts/checkpoints/agentehr_unlearn_methods_qwen3",
+      "ours_adapters": {
+        "qa": "artifacts/agent_unlearning/agentehr_ours_qa_v1/checkpoints/final",
+        "original": "artifacts/agent_unlearning/agentehr_ours_original_v1/checkpoints/final"
+      }
+    }
+  }
+}

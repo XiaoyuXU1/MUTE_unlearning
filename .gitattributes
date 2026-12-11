@@ -1,0 +1,2 @@
+data/longmemeval/processed/**/*.json text eol=lf
+data/longmemeval/processed/**/*.jsonl text eol=lf

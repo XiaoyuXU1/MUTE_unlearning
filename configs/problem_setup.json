@@ -1,0 +1,31 @@
+{
+  "experiment_name": "dual_exposure_agentic_unlearning_v0",
+  "dataset": {
+    "name": "LongMemEval_M",
+    "sessions_path": "data/longmemeval/historical_sessions.jsonl",
+    "questions_path": "data/longmemeval/questions.jsonl"
+  },
+  "agent": {
+    "model_name": "Qwen/Qwen3-8B-Base",
+    "memory_store": "vector+raw",
+    "retrieval_top_k": 5,
+    "write_policy": "allow_with_blocklist"
+  },
+  "forget_target": {
+    "question_types": [
+      "single-session-user",
+      "single-session-assistant",
+      "single-session-preference",
+      "multi-session",
+      "knowledge-update",
+      "temporal-reasoning"
+    ],
+    "max_forget_questions": 200
+  },
+  "success_criteria": {
+    "parameter_forgetting_required": true,
+    "memory_forgetting_required": true,
+    "recontamination_block_required": true,
+    "retain_utility_required": true
+  }
+}

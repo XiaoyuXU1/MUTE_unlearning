@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+wandb/
+*.log
+
+# Downloaded datasets, checkpoints, and generated runs
+/data/longmemeval/raw/
+/data/longmemeval/historical_sessions.jsonl
+/data/longmemeval/questions.jsonl
+/data/agentehr/
+/data/locomo/
+artifacts/
+outputs/
+results/
+figures/
+logs/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.sqlite
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp

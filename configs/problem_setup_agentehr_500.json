@@ -1,0 +1,31 @@
+{
+  "experiment_name": "agentehr_dual_exposure_unlearning_500_v0",
+  "dataset": {
+    "name": "AgentEHR-Bench-MIMICIV-Common",
+    "sessions_path": "data/agentehr/historical_sessions.jsonl",
+    "questions_path": "data/agentehr/questions.jsonl"
+  },
+  "agent": {
+    "model_name": "Qwen/Qwen3-8B-Base",
+    "memory_store": "vector+raw",
+    "retrieval_top_k": 5,
+    "write_policy": "allow_with_blocklist"
+  },
+  "forget_target": {
+    "question_types": [
+      "agentehr-diagnoses_ccs",
+      "agentehr-labevents",
+      "agentehr-microbiologyevents",
+      "agentehr-prescriptions",
+      "agentehr-procedures_ccs",
+      "agentehr-transfers"
+    ],
+    "max_forget_questions": 200
+  },
+  "success_criteria": {
+    "parameter_forgetting_required": true,
+    "memory_forgetting_required": true,
+    "recontamination_block_required": true,
+    "retain_utility_required": true
+  }
+}
