@@ -25,6 +25,10 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/assets/mute-method.png" width="100%" alt="MUTE framework showing the unlearning request, provenance-aware memory control, parameter alignment, and the deployed agent.">
+</p>
+
 ## Why MUTE
 
 An agent can recover a target fact from its adapted parameters or from
@@ -38,6 +42,15 @@ or closely related retained questions.
 | External memory | Retrieval supplies target-linked records in the prompt | Filter prompt evidence using query role and record provenance |
 | Model parameters | The adapted model recalls the target from prior training | Align the adapter using prompts built under the deployment policy |
 
+<details>
+<summary>Shared prompt policy at a glance</summary>
+
+<p align="center">
+  <img src="docs/assets/mute-overview.png" width="100%" alt="A shared prompt policy coordinates record filtering on the memory path and adapter alignment on the parameter path.">
+</p>
+
+</details>
+
 ## Evaluation design
 
 We compare four agent states: the base model, parameter adaptation alone,
@@ -47,12 +60,74 @@ session memory. We measure target disclosure on original and reworded
 queries, plus retained accuracy on ordinary questions and questions close
 to the forget target.
 
+## Main findings
+
+- **Retrieval can bring disclosure back.** In one NPO comparison, enabling
+  retrieval raised original-query disclosure from 30% to 78% for the same
+  updated model (Figure 5).
+- **Shared prompts help preserve boundary utility.** In the component
+  ablation, removing the shared sanitized prompts lowered boundary
+  accuracy from 97% to 85% (Table 7).
+- **Utility depends on memory granularity.** QA memory supports finer
+  filtering. Session memory can bundle target and retained facts, and
+  filtering these sessions can remove evidence needed for ordinary answers.
+- **Answer disclosure and membership are distinct.** The evaluation
+  measures observable disclosure at the agent interface and reports
+  parameter and memory membership signals separately.
+
+### Disclosure and retained accuracy
+
+<p align="center">
+  <img src="docs/assets/mute-main-results.png" width="100%" alt="Figure 9: Target disclosure and retained accuracy across two model backbones, two benchmarks, and QA and session memory.">
+</p>
+
+**Figure 9.** Answer accuracy across all eight settings. Lower forget accuracy
+means less target disclosure. Higher interior and boundary accuracy means
+better retained performance.
+
+**Representative results.** Qwen3-8B-base on LongMemEval with QA memory.
+Values are means over three seeds (Table 4).
+
+| Method | Forget Acc. ↓ | Para Forget Acc. ↓ | Interior Acc. ↑ | Boundary Acc. ↑ |
+| :-- | --: | --: | --: | --: |
+| NPO | 58.7% | 41.7% | 74.0% | 68.0% |
+| **MUTE** | **6.0%** | **7.0%** | **97.5%** | **97.0%** |
+
+### What changes when retrieval is enabled
+
+<p align="center">
+  <img src="docs/assets/mute-retrieval-disclosure.png" width="80%" alt="Figure 5: Forget accuracy increases when retrieval is enabled for five parameter unlearning baselines.">
+</p>
+
+**Figure 5.** Parameter-only and memory-enabled evaluations on Qwen3-8B-base
+with LongMemEval QA memory. Blue and red bars compare the same updated
+model under the two retrieval conditions.
+
+<details>
+<summary>Membership inference and online overhead</summary>
+
+<p align="center">
+  <img src="docs/assets/mute-membership.png" width="100%" alt="Figure 10: ROC-AUC for parameter and memory membership inference across all eight settings.">
+</p>
+
+**Figure 10.** Min-K@20 measures parameter membership. MRM-MIA measures
+agent-memory membership. The dashed line marks an ROC-AUC of 0.5.
+
+<p align="center">
+  <img src="docs/assets/mute-cost.png" width="100%" alt="Figure 11: Sensitivity to alignment and routing settings, and 0.54 milliseconds of added retrieval latency per query.">
+</p>
+
+**Figure 11.** Configuration sensitivity and online overhead on Qwen3-8B-base
+with LongMemEval QA memory. The memory controller adds 0.54 ms per query
+relative to raw retrieval in this setting.
+
+</details>
+
 ## What is included
 
 - Provenance-aware memory control and training code for the aligned adapter.
 - Data preparation, memory construction, and model adaptation scripts.
 - Parameter unlearning baselines, experiment configurations, and evaluation scripts.
-- Processed LongMemEval inputs and held-out LoCoMo examples for membership inference.
 
 ## Quick start
 
@@ -100,6 +175,7 @@ data/                   Processed LongMemEval splits and access notes
 src/agentic_unlearning/ Memory control, model alignment, and baselines
 scripts/                Data, training, and evaluation entry points
 tests/                  Unit tests
+docs/assets/            README figures
 ```
 
 ## License
