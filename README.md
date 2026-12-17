@@ -7,11 +7,9 @@
 **MUTE for Memory-Augmented LLM Agents**
 
 [![Project Website](https://img.shields.io/badge/Project-Website-a7ff4d?style=for-the-badge&labelColor=111812)](https://xiaoyuxu1.github.io/MUTE_project/)
-![arXiv Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?style=for-the-badge&labelColor=111812)
+[![arXiv Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?style=for-the-badge&labelColor=111812)](https://arxiv.org/abs/2612.25873)
 ![USENIX Security 2027](https://img.shields.io/badge/USENIX%20Security-2027-4f8e25?style=for-the-badge&labelColor=111812)
 [![MIT License](https://img.shields.io/badge/License-MIT-f2f0e8?style=for-the-badge&labelColor=111812)](LICENSE)
-
-<!-- Link the arXiv badge when the preprint URL is available. -->
 
 ### Xiaoyu Xu<sup>1</sup> · Minxin Du<sup>1*</sup> · Zi Liang<sup>1</sup> · Yulin Jin<sup>1</sup> · Shiming Wang<sup>2</sup> · Zhicong Huang<sup>2</sup> · Cheng Hong<sup>2</sup> · Qingqing Ye<sup>1</sup> · Haibo Hu<sup>1,3*</sup>
 
@@ -19,7 +17,7 @@
 <sup>3</sup> PolyU Research Centre for Privacy and Security Technologies in Future Smart Systems<br>
 <sup>*</sup> Corresponding authors
 
-**[Project website](https://xiaoyuxu1.github.io/MUTE_project/)** · **[Quick start](#quick-start)** · **[Reproduce](#reproduce-the-evaluation)**
+**[Project website](https://xiaoyuxu1.github.io/MUTE_project/)** · **[arXiv](https://arxiv.org/abs/2612.25873)** · **[Quick start](#quick-start)** · **[Reproduce](#reproduce-the-evaluation)**
 
 **MUTE coordinates memory filtering and parameter alignment to reduce disclosure after an unlearning request while preserving the agent's ability to answer retained queries.**
 
